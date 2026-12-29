@@ -1,12 +1,39 @@
-<svg xmlns="http://w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38f2ff"/>
-      <stop offset="50%" stop-color="#ff4ecd"/>
-      <stop offset="100%" stop-color="#2eff9b"/>
+    <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#c9e7ff"/>
+      <stop offset="100%" stop-color="#7cc4ff"/>
     </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0b0e17"/>
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <path d="M18 20h28L18 44h28" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sfondo nero arrotondato -->
+  <rect width="64" height="64" rx="12" fill="#000000"/>
+
+  <!-- Z grossa con gradiente e glow -->
+  <path d="M14 14 H50 L22 50 H50"
+        fill="none"
+        stroke="url(#zGrad)"
+        stroke-width="9"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        filter="url(#glow)"/>
+
+  <!-- Scintille -->
+  <g fill="#ffffff" filter="url(#glow)">
+    <!-- Scintilla in alto a destra -->
+    <path d="M52 8 L53.2 11.8 L57 13 L53.2 14.2 L52 18 L50.8 14.2 L47 13 L50.8 11.8 Z"/>
+    <!-- Scintilla in basso a sinistra -->
+    <path d="M10 46 L11.1 49.4 L14.5 50.5 L11.1 51.6 L10 55 L8.9 51.6 L5.5 50.5 L8.9 49.4 Z"/>
+    <!-- Puntini luce -->
+    <circle cx="56" cy="34" r="1.4"/>
+    <circle cx="8" cy="24" r="1.4"/>
+  </g>
 </svg>
