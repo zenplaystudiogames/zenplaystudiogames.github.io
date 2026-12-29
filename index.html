@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zen Play Studio Games — Puzzle, Card & Logic Mobile Games</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338f2ff'/%3E%3Cstop offset='50%25' stop-color='%23ff4ecd'/%3E%3Cstop offset='100%25' stop-color='%232eff9b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0e17'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M18 20h28L18 44h28' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Zen Play Studio Games — Puzzle, Card &amp; Logic Mobile Games</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338f2ff'/%3E%3Cstop offset='50%25' stop-color='%23ff4ecd'/%3E%3Cstop offset='100%25' stop-color='%232eff9b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0e17'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M18 20h28L18 44h28' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#0b0e17">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,18 +21,19 @@
     }
 
     main {
-      max-width: 900px;
+      max-width: 920px;
+      width: 100%;
       margin: auto;
-      padding: 40px 0;
+      padding: 30px 0 50px 0;
     }
 
     /* Titolo grande con illuminazione sequenziale */
     .hero-title {
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
       font-weight: 900;
       letter-spacing: -1px;
       line-height: 1.15;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       text-transform: uppercase;
     }
 
@@ -66,11 +67,11 @@
     }
 
     .mission {
-      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-size: clamp(1.05rem, 2.1vw, 1.3rem);
       line-height: 1.7;
       color: #b8c2dc;
       max-width: 720px;
-      margin: 0 auto 44px auto;
+      margin: 0 auto 38px auto;
     }
 
     .mission strong {
@@ -82,7 +83,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 50px;
+      margin-bottom: 52px;
     }
 
     .tag {
@@ -90,29 +91,118 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #d5ddf0;
     }
 
-    /* Sezione giochi (pronta per aggiungere i link Google Play) */
-    .games-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 28px 24px;
-      max-width: 680px;
+    /* Sezione Catalogo Giochi */
+    .catalog-section {
+      max-width: 880px;
       margin: 0 auto;
+      text-align: left;
     }
 
-    .games-box h2 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+    .catalog-title {
+      font-size: 1.45rem;
+      text-align: center;
+      margin-bottom: 24px;
       color: #ffffff;
+      letter-spacing: 0.5px;
     }
 
-    .games-box p {
-      font-size: 0.98rem;
-      color: #96a3c2;
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 242, 255, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #38f2ff;
+      box-shadow: 0 10px 30px rgba(56, 242, 255, 0.14);
+    }
+
+    .game-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .game-badge-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38f2ff, #ff4ecd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .game-info h3 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .game-genre {
+      font-size: 0.8rem;
+      color: #38f2ff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+
+    .game-desc {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #b8c2dc;
+      margin-bottom: 20px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      text-align: center;
+      background: linear-gradient(90deg, #38f2ff, #2eff9b);
+      color: #0b0e17;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .play-btn:hover {
+      opacity: 0.92;
+      transform: scale(1.01);
+    }
+
+    .game-card.coming-soon {
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
+
+    .game-card.coming-soon:hover {
+      transform: none;
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: none;
     }
 
     footer {
@@ -148,24 +238,54 @@
     </p>
 
     <div class="tags">
-      <span class="tag">🧩 Logic & Puzzles</span>
+      <span class="tag">🧩 Logic &amp; Puzzles</span>
       <span class="tag">🃏 Card Classics</span>
       <span class="tag">🔢 Number Challenges</span>
       <span class="tag">📱 Play Offline Anytime</span>
     </div>
 
-    <!-- IN FUTURO: sostituisci il testo qui sotto con i pulsanti/link ai tuoi giochi su Google Play -->
-    <div class="games-box" id="games-catalog">
-      <h2>Our Game Collection</h2>
-      <p>New titles launching soon on Google Play. Stay tuned!</p>
-    </div>
+    <section class="catalog-section" id="games-catalog">
+      <h2 class="catalog-title">Our Game Collection</h2>
+      <div class="games-grid">
+
+        <!-- CARD 1: BLOCK ZEN -->
+        <article class="game-card">
+          <div>
+            <div class="game-header">
+              <div class="game-badge-icon">🧩</div>
+              <div class="game-info">
+                <h3>Block Zen</h3>
+                <span class="game-genre">Block Puzzle &bull; Offline</span>
+              </div>
+            </div>
+            <p class="game-desc">
+              Place geometric blocks on the grid, trigger satisfying multi-line combos, use smart power-ups, and beat your high score with zero timers.
+            </p>
+          </div>
+          <a class="play-btn" href="https://google.com" target="_blank" rel="noopener">
+            ▶ Get it on Google Play
+          </a>
+        </article>
+
+        <!-- SEGNA-POSTO PER I PROSSIMI GIOCHI -->
+        <article class="game-card coming-soon">
+          <div class="game-info">
+            <h3>More Games Coming Soon</h3>
+            <p class="game-desc" style="margin-top: 8px; margin-bottom: 0;">
+              New card classics, number challenges, and brain teasers are currently in development. Stay tuned!
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>
       &copy; 2026 Zen Play Studio Games &bull;
       <a href="privacy.html">Privacy Policy</a> &bull;
-      <a href="mailto: zenplaystudiogames@gmail.com">Contact</a>
+      <a href="mailto:zenplaystudiogames@gmail.com">Contact</a>
     </p>
   </footer>
 
